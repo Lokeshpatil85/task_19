@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Performance Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .metric { margin: 10px 0; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Performance Metrics Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        (function() {
+            const results = document.getElementById('results');
+            
+            // Measure navigation timing
+            if (performance && performance.timing) {
+                const timing = performance.timing;
+                const loadTime = timing.loadEventEnd - timing.navigationStart;
+                const domReady = timing.domContentLoadedEventEnd - timing.navigationStart;
+                const firstPaint = timing.responseStart - timing.navigationStart;
+                
+                results.innerHTML = `
+                    <div class="metric">✅ Page Load Time: ${loadTime}ms</div>
+                    <div class="metric">✅ DOM Ready: ${domReady}ms</div>
+                    <div class="metric">✅ First Paint: ${firstPaint}ms</div>
+                    <div class="metric">✅ Page Weight: ${(performance.memory?.usedJSHeapSize / 1048576).toFixed(2) || 'N/A'} MB</div>
+                `;
+                
+                // Performance assessment
+                if (loadTime < 1000) {
+                    results.innerHTML += '<div class="metric">🏆 Excellent! Page loads under 1 second</div>';
+                } else if (loadTime < 3000) {
+                    results.innerHTML += '<div class="metric">👍 Good! Page loads under 3 seconds</div>';
+                } else {
+                    results.innerHTML += '<div class="metric">⚠️ Needs improvement! Page loads slow</div>';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
